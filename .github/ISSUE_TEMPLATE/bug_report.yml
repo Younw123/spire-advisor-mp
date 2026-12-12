@@ -1,0 +1,88 @@
+name: Bug report
+description: Something broke — in single-player, co-op advice, or co-op auto-play
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please attach an `advisor.log` excerpt — co-op issues are nearly impossible to
+        diagnose without it.
+        Log location: `%LOCALAPPDATA%\SpireAdvisor\advisor.log`
+
+  - type: input
+    id: mod-version
+    attributes:
+      label: Mod version
+      description: Shown in the HUD title and in Settings → Mods.
+      placeholder: "1.9.0-mp.1"
+    validations:
+      required: true
+
+  - type: input
+    id: game-version
+    attributes:
+      label: Game version
+      description: From `release_info.json` in the game folder.
+      placeholder: "v0.115.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Game mode
+      options:
+        - Single-player
+        - Co-op — advice only (auto-play off)
+        - Co-op — auto-play on
+    validations:
+      required: true
+
+  - type: input
+    id: players
+    attributes:
+      label: Player count / your role
+      description: Co-op only. e.g. "2P, I am the host" or "3P, non-host".
+      placeholder: "2P, non-host"
+    validations:
+      required: false
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Expected vs. actual behaviour. Name the screen kind if you know it (Combat, CardReward, Map, Shop, Rest, Event, Treasure).
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Launch game, enable SpireAdvisor MP
+        2. Host a 2P run
+        3. Reach the first card reward
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: advisor.log excerpt
+      description: Surrounding lines, not the whole file.
+      render: shell
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: The official SpireAdvisor folder is not installed alongside this fork (both use mod id `SpireAdvisor`)
+          required: true
+        - label: I checked that `.pt` weights are present in `%LOCALAPPDATA%\SpireAdvisor\models`
+          required: true

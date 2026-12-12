@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Upstream SpireAdvisor
+    url: https://github.com/YuuLuo/spire-advisor
+    about: Single-player questions, model weights, and general mod documentation live upstream.
+  - name: SpireNet model weights
+    url: https://github.com/YuuLuo/spirenet/releases
+    about: Download .pt checkpoints here. They are not distributed with this fork.
+  - name: Multiplayer design notes
+    url: https://github.com/YuuLuo/spire-advisor/pull/9
+    about: The upstream pull request this fork's co-op support is ported from.

@@ -1,0 +1,12 @@
+{
+  "id": "SpireAdvisor",
+  "name": "SpireAdvisor MP — Co-op Advisor & Auto-Play",
+  "author": "YuuLuo (upstream) / SpireAdvisor MP contributors",
+  "description": "Unofficial co-op build of SpireAdvisor for Slay the Spire 2 v0.115.0. Adds multiplayer solo-seat projection (ported from upstream PR #9) and a configurable local-seat auto-play gate. Reads only public/synchronized state; teammates need nothing installed.",
+  "version": "1.9.0-mp.1",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [],
+  "affects_gameplay": false,
+  "min_game_version": "0.115.0"
+}
