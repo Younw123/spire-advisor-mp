@@ -7,6 +7,10 @@
 [![Game](https://img.shields.io/badge/Slay%20the%20Spire%202-v0.115.0-informational)](https://store.steampowered.com/app/2868840/)
 [![Status](https://img.shields.io/badge/co--op-experimental-orange)](#-稳定性状态)
 
+**上游项目 / 原作者：[YuuLuo/spire-advisor](https://github.com/YuuLuo/spire-advisor) — 作者 [@YuuLuo](https://github.com/YuuLuo)。**
+mod 本体、观测编码器、Python 推理服务与全部模型的功劳都归上游作者。本仓库是**非官方分支**，与上游无隶属关系，也未获其背书。
+多人能力移植自上游未合并的 [PR #9](https://github.com/YuuLuo/spire-advisor/pull/9)，作者 [@kongtou20070406](https://github.com/kongtou20070406)。
+
 本分支把上游只存在于**未合并 PR** 里的多人能力移植进 v1.9.0，并允许**本地玩家在合作局里自动爬塔**——队友什么都不用装。
 
 全部本地运行：同一套内置 Python 推理服务、同一批上游 `.pt` 权重，不需要账号，除首次 Python/PyTorch 引导外不联网。

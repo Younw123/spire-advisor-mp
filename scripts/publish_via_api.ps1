@@ -31,6 +31,7 @@ param(
     [string]$Repo = "spire-advisor-mp",
     [string]$Tag = "v1.9.0-mp.1",
     [string]$Token = "",
+    [string]$Message = "",
     [switch]$SkipRelease
 )
 
@@ -155,9 +156,8 @@ try {
 
     # --- commit -------------------------------------------------------------
     $now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
-    $commitBody = @{
-        message = @"
-feat(mp): SpireAdvisor MP v1.9.0-mp.1 — co-op support for Slay the Spire 2 v0.115.0
+    $defaultMessage = @"
+feat(mp): SpireAdvisor MP v1.9.0-mp.1 - co-op support for Slay the Spire 2 v0.115.0
 
 Ports upstream PR #9 (solo-seat multiplayer projection) onto the v1.9.0 tree and
 makes the co-op auto-play gate configurable instead of hard-coded.
@@ -172,6 +172,8 @@ makes the co-op auto-play gate configurable instead of hard-coded.
 
 Verified: dotnet build 0 warnings / 0 errors; server tests 41/41.
 "@
+    $commitBody = @{
+        message = if ($Message) { $Message } else { $defaultMessage }
         tree    = $rootTree
         parents = @($baseSha)
         author  = @{ name = 'SpireAdvisor MP'; email = "$($me.login)@users.noreply.github.com"; date = $now }
@@ -200,19 +202,51 @@ Verified: dotnet build 0 warnings / 0 errors; server tests 41/41.
     }
     Write-Host "Tagged $Tag"
 
+    # --- about panel (description / website / topics) ------------------------
+    # The Website field points at the upstream project so visitors land on the original author first.
+    try {
+        $null = Invoke-Api PATCH "/repos/$Owner/$Repo" @{
+            description = 'Unofficial co-op build of SpireAdvisor (by @YuuLuo) for Slay the Spire 2 v0.115.0 - multiplayer solo-seat projection + local-seat auto-play.'
+            homepage    = 'https://github.com/YuuLuo/spire-advisor'
+        }
+        Write-Host "About: description + homepage -> upstream project"
+    }
+    catch {
+        Write-Warning "Could not update description/homepage: $($_.Exception.Message)"
+    }
+    try {
+        $topicHeaders = $headers.Clone()
+        $topicHeaders['Accept'] = 'application/vnd.github+json'
+        $null = Invoke-RestMethod -Method Put -Uri "$api/repos/$Owner/$Repo/topics" -Headers $topicHeaders `
+            -Body ([Text.Encoding]::UTF8.GetBytes((@{
+                names = @('slay-the-spire-2', 'slay-the-spire-2-mod', 'multiplayer', 'coop', 'game-ai', 'csharp', 'spireadvisor')
+            } | ConvertTo-Json -Compress))) -ContentType 'application/json; charset=utf-8' -TimeoutSec 60
+        Write-Host "About: 7 topics applied"
+    }
+    catch {
+        Write-Warning "Could not set topics: $($_.Exception.Message)"
+    }
+
     if ($SkipRelease) {
         Write-Host "Release creation skipped (-SkipRelease)."
         return
     }
 
     # --- release + asset ----------------------------------------------------
-    $notes = Get-Content -LiteralPath (Join-Path $root 'CHANGELOG.md') -Raw
-    $m = [regex]::Match($notes, '(?s)## \[1\.9\.0-mp\.1\].*?(?=\r?\n## )')
-    $body = if ($m.Success) { $m.Value } else { "SpireAdvisor MP $Tag" }
+    # Release notes live in docs/release-notes/<tag>.md and are read as explicit UTF-8:
+    # Windows PowerShell 5.1 reads BOM-less files with the ANSI code page, which would mangle them.
+    $notesPath = Join-Path $root "docs\release-notes\$Tag.md"
+    if (Test-Path -LiteralPath $notesPath) {
+        $body = [IO.File]::ReadAllText($notesPath, [Text.Encoding]::UTF8).Trim()
+        if ($body.Length -gt 0 -and $body[0] -eq [char]0xFEFF) { $body = $body.Substring(1) }
+    } else {
+        $body = "SpireAdvisor MP $Tag"
+        Write-Warning "Release notes file not found: $notesPath"
+    }
 
     $release = Invoke-Api POST "/repos/$Owner/$Repo/releases" @{
         tag_name = $Tag
-        name     = "SpireAdvisor MP $Tag — co-op for Slay the Spire 2 v0.115.0"
+        name     = "SpireAdvisor MP $Tag - co-op for Slay the Spire 2 v0.115.0"
         body     = $body
         draft    = $false
         prerelease = $false

@@ -7,6 +7,11 @@
 [![Game](https://img.shields.io/badge/Slay%20the%20Spire%202-v0.115.0-informational)](https://store.steampowered.com/app/2868840/)
 [![Status](https://img.shields.io/badge/co--op-experimental-orange)](#-status--stability)
 
+**Upstream project / 原作者：[YuuLuo/spire-advisor](https://github.com/YuuLuo/spire-advisor) — author [@YuuLuo](https://github.com/YuuLuo).**
+All credit for the mod itself, the observation encoder, the Python inference server and the models belongs to the
+upstream author. This repository is an unofficial fork and is **not** affiliated with or endorsed by upstream.
+多人能力移植自上游未合并的 [PR #9](https://github.com/YuuLuo/spire-advisor/pull/9)（作者 [@kongtou20070406](https://github.com/kongtou20070406)）。
+
 SpireAdvisor MP is a fork of the open-source SpireAdvisor mod. It adds the **multiplayer (co-op) support** that
 upstream has only prototyped in an unmerged pull request, and it lets the **local seat auto-play inside co-op runs**
 while the teammate needs nothing installed.
